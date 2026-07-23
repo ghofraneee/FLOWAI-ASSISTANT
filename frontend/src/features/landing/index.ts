@@ -1,0 +1,11 @@
+export { Logo } from "./logo";
+export { Navbar } from "./navbar";
+export { Hero } from "./hero";
+export { Features } from "./features";
+export { Solutions } from "./solutions";
+export { HowItWorks } from "./how-it-works";
+export { Testimonials } from "./testimonials";
+export { Pricing } from "./pricing";
+export { Contact } from "./contact";
+export { Footer } from "./footer";
+export { DashboardPreview } from "./dashboard-preview";
