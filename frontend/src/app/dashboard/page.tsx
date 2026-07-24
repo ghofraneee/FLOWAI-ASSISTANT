@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
 
-import { RequireAuth } from "@/features/auth/require-auth";
-import { DashboardShell } from "@/features/dashboard/dashboard-shell";
+import { OverviewPage } from "@/features/dashboard/overview-page";
 
 export const metadata: Metadata = {
   title: "Dashboard",
-  description: "Your FlowAI Assistant workspace.",
+  description: "FlowAI Assistant workspace overview.",
   robots: { index: false, follow: false },
 };
 
-export default function DashboardPage() {
-  return (
-    <RequireAuth>
-      <DashboardShell />
-    </RequireAuth>
-  );
+export default function DashboardHomePage() {
+  return <OverviewPage />;
 }
