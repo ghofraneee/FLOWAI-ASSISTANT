@@ -5,3 +5,10 @@ export type {
   RegisterPayload,
   LoginPayload,
 } from "./auth";
+export type {
+  MessageRole,
+  ConversationSummary,
+  ChatMessage,
+  ConversationDetail,
+  SendMessageResponse,
+} from "./assistant";

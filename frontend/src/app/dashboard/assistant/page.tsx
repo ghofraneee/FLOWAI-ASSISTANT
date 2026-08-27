@@ -1,15 +1,13 @@
-"use client";
+import type { Metadata } from "next";
 
-import { Bot } from "lucide-react";
+import { AssistantWorkspace } from "@/features/assistant/assistant-workspace";
 
-import { SectionPlaceholder } from "@/features/dashboard/section-placeholder";
+export const metadata: Metadata = {
+  title: "AI Assistant",
+  description: "Chat with FlowAI about documents, data, and workflows.",
+  robots: { index: false, follow: false },
+};
 
 export default function AssistantPage() {
-  return (
-    <SectionPlaceholder
-      icon={Bot}
-      title="AI Assistant is almost ready"
-      description="Chat with FlowAI about documents, data, and workflows. Conversations and tool calls will live here."
-    />
-  );
+  return <AssistantWorkspace />;
 }

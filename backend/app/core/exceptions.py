@@ -72,6 +72,40 @@ class ForbiddenError(AppError):
         )
 
 
+class AIServiceError(AppError):
+    """Raised when the AI provider call fails after retries."""
+
+    def __init__(
+        self,
+        message: str = "AI service request failed",
+        **kwargs: Any,
+    ) -> None:
+        super().__init__(
+            message,
+            code=kwargs.pop("code", "ai_service_error"),
+            status_code=kwargs.pop(
+                "status_code",
+                status.HTTP_502_BAD_GATEWAY,
+            ),
+            **kwargs,
+        )
+
+
+class ValidationError(AppError):
+    """Raised for invalid uploads or request payloads."""
+
+    def __init__(self, message: str = "Validation failed", **kwargs: Any) -> None:
+        super().__init__(
+            message,
+            code=kwargs.pop("code", "validation_error"),
+            status_code=kwargs.pop(
+                "status_code",
+                status.HTTP_422_UNPROCESSABLE_ENTITY,
+            ),
+            **kwargs,
+        )
+
+
 def _error_body(
     *,
     code: str,

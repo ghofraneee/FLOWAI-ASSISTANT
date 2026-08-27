@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
+from app.api.routes import chat
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
@@ -49,6 +50,8 @@ def create_application() -> FastAPI:
 
     register_exception_handlers(app)
     app.include_router(api_router, prefix=settings.API_PREFIX)
+    # Exact path requested by product: POST /api/chat (same handler as /api/v1/chat)
+    app.include_router(chat.router, prefix="/api")
 
     @app.get("/health", tags=["health"])
     async def root_health() -> dict[str, str]:

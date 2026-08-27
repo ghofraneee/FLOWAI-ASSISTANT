@@ -121,6 +121,11 @@ export const authService = {
   login: (payload: LoginPayload) =>
     apiClient.post<TokenResponse>("/auth/login", payload),
   logout: () => apiClient.post<{ message: string }>("/auth/logout"),
-  refresh: () => apiClient.post<TokenResponse>("/auth/refresh", undefined, { skipRefresh: true }),
+  refresh: () =>
+    apiClient.post<TokenResponse>("/auth/refresh", undefined, {
+      skipRefresh: true,
+    }),
   me: () => apiClient.get<User>("/auth/me", { auth: true }),
 };
+
+export { assistantService } from "./assistant";

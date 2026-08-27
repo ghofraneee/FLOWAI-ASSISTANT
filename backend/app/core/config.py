@@ -48,10 +48,26 @@ class Settings(BaseSettings):
     REFRESH_COOKIE_NAME: str = "flowai_refresh_token"
     AUTH_COOKIE_SECURE: bool = False  # set true behind HTTPS in production
 
-    # OpenAI
+    # OpenAI — never commit real keys; load from .env only
     OPENAI_API_KEY: str = ""
     OPENAI_MODEL: str = "gpt-4o"
     OPENAI_TIMEOUT_SECONDS: int = 60
+    OPENAI_MAX_RETRIES: int = 3
+    OPENAI_RETRY_BASE_DELAY_SECONDS: float = 0.8
+    OPENAI_MAX_TOKENS: int = 2048
+    OPENAI_TEMPERATURE: float = 0.7
+
+    # Document uploads — files stored outside web root; keys never in frontend
+    DOCUMENT_UPLOAD_DIR: str = "uploads"
+    DOCUMENT_MAX_SIZE_MB: int = 10
+    DOCUMENT_MAX_TEXT_CHARS: int = 120_000
+    DOCUMENT_AI_CONTEXT_CHARS: int = 14_000
+
+    # Analytics uploads (CSV / Excel)
+    ANALYTICS_UPLOAD_DIR: str = "uploads/analytics"
+    ANALYTICS_MAX_SIZE_MB: int = 15
+    ANALYTICS_MAX_ROWS: int = 100_000
+    ANALYTICS_PREVIEW_ROWS: int = 50
 
     # Logging
     LOG_LEVEL: str = "INFO"

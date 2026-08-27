@@ -1,15 +1,12 @@
-"use client";
+import type { Metadata } from "next";
 
-import { FolderOpen } from "lucide-react";
+import { DocumentsWorkspace } from "@/features/documents";
 
-import { SectionPlaceholder } from "@/features/dashboard/section-placeholder";
+export const metadata: Metadata = {
+  title: "Documents | FlowAI Assistant",
+  description: "Upload and analyze business documents with AI",
+};
 
 export default function DocumentsPage() {
-  return (
-    <SectionPlaceholder
-      icon={FolderOpen}
-      title="No documents yet"
-      description="Upload PDFs, contracts, and invoices to start AI document analysis."
-    />
-  );
+  return <DocumentsWorkspace />;
 }

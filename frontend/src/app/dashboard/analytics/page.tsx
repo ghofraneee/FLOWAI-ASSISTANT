@@ -1,15 +1,12 @@
-"use client";
+import type { Metadata } from "next";
 
-import { BarChart3 } from "lucide-react";
+import { AnalyticsWorkspace } from "@/features/analytics";
 
-import { SectionPlaceholder } from "@/features/dashboard/section-placeholder";
+export const metadata: Metadata = {
+  title: "Data Analysis | FlowAI Assistant",
+  description: "Upload CSV and Excel files for AI-powered data analytics",
+};
 
 export default function AnalyticsPage() {
-  return (
-    <SectionPlaceholder
-      icon={BarChart3}
-      title="Data analysis workspace"
-      description="Connect spreadsheets and warehouse exports to unlock deeper business analytics."
-    />
-  );
+  return <AnalyticsWorkspace />;
 }

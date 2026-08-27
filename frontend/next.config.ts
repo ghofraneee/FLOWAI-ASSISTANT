@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
         source: "/api/v1/:path*",
         destination: `${backendUrl}/api/v1/:path*`,
       },
+      {
+        source: "/api/chat",
+        destination: `${backendUrl}/api/chat`,
+      },
     ];
   },
 };

@@ -21,6 +21,8 @@ dist/
 build/
 .coverage
 htmlcov/
+uploads/
+*.db
 
 # Node / Next.js
 node_modules/

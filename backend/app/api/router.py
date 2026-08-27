@@ -2,14 +2,16 @@
 
 from fastapi import APIRouter
 
-from app.api.routes import auth, health
+from app.api.routes import analytics, assistant, auth, chat, documents, health
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["health"])
 api_router.include_router(auth.router)
+api_router.include_router(assistant.router)
+api_router.include_router(chat.router)
+api_router.include_router(documents.router)
+api_router.include_router(analytics.router)
 
 # Future feature routers:
-# api_router.include_router(documents.router, prefix="/documents", tags=["documents"])
-# api_router.include_router(analytics.router, prefix="/analytics", tags=["analytics"])
 # api_router.include_router(automation.router, prefix="/automation", tags=["automation"])
 # api_router.include_router(reports.router, prefix="/reports", tags=["reports"])
